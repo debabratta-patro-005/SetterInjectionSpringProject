@@ -16,9 +16,7 @@ public class Department {
     public Department() {
 
     }
-
-    @Autowired
-    public void setDepartment(@Value("${dept.id}") int id,@Value("${dept.name}") String name,@Value("${dept.location}") String location) {
+    public Department(int id,String name,String location) {
         this.id = id;
         this.name = name;
         this.location = location;
@@ -27,8 +25,8 @@ public class Department {
     public int getId() {
         return id;
     }
-
-    public void setId(int id) {
+    @Autowired
+    public void setId(@Value("${dept.id}")int id) {
         this.id = id;
     }
 
@@ -36,7 +34,8 @@ public class Department {
         return name;
     }
 
-    public void setName(String name) {
+    @Autowired
+    public void setName(@Value("${dept.name}") String name) {
         this.name = name;
     }
 
@@ -44,7 +43,8 @@ public class Department {
         return location;
     }
 
-    public void setLocation(String location) {
+    @Autowired
+    public void setLocation(@Value("${dept.location}") String location) {
         this.location = location;
     }
 
